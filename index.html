@@ -48,10 +48,10 @@ body[data-s="1"] .card{box-shadow:0 6px 0 var(--line),0 12px 18px rgba(0,0,0,.18
 <img id="av2" class="av" alt=""><h2 style="font-size:24px">خالد ژمن</h2>
 <p class="meta">ژمن خياطي او رخت پلورنځی</p>
 <label for="pw">پاسورډ</label>
-<input id="pw" type="password" inputmode="numeric" autocomplete="current-password">
+<input id="pw" type="password" autocomplete="new-password"><label style="display:flex;gap:6px;align-items:center;justify-content:center"><input type="checkbox" style="width:auto" onchange="$('pw').type=this.checked?'text':'password'"> پاسورډ وښایه</label>
 <div class="row" style="justify-content:center"><button onclick="login()">ننوتل</button><button class="sec hide" id="fpb" onclick="fpLogin()">🔐 بصمه</button></div>
 <p id="lerr" class="meta" style="color:var(--bad)"></p>
-<p class="meta">لومړنی پاسورډ: 1234</p>
+<p class="meta">لومړنی پاسورډ: 1234 (انګلیسي عددونه) · v3</p>
 <div class="credit">Created by AMIR HAMZA ZADRAN</div>
 </div></div>
 
@@ -139,11 +139,12 @@ const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const n=v=>Number(v)||0;
 
-function login(){if($('pw').value===D.pw){$('login').classList.add('hide');sessionStorage.setItem('in','1')}else $('lerr').textContent='پاسورډ ناسم دی'}
+const nd=v=>String(v).trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776);
+function login(){if(nd($('pw').value)===nd(D.pw)){$('login').classList.add('hide');sessionStorage.setItem('in','1')}else $('lerr').textContent='پاسورډ ناسم دی'}
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 if(sessionStorage.getItem('in'))$('login').classList.add('hide');
 function logout(){sessionStorage.removeItem('in');location.reload()}
-function chPw(){const p=$('npw').value.trim();if(p.length<4)return alert('لږ تر لږه ۴ توري/عدد');D.pw=p;save();$('npw').value='';alert('پاسورډ بدل شو')}
+function chPw(){const p=nd($('npw').value);if(p.length<4)return alert('لږ تر لږه ۴ توري/عدد');D.pw=p;save();$('npw').value='';alert('پاسورډ بدل شو')}
 
 $('meas').innerHTML=M.map((m,i)=>`<div><label>${m} *</label><input id="m${i}" required inputmode="decimal"></div>`).join('');
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
